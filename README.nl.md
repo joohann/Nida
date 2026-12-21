@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/joohann/Nida/main/custom_components/nida/brand/icon.png" width="120" alt="Nida icon">
+<img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: de vijf dagelijkse gebeden, van Fajr tot Isha, op de baan van de zon">
 
-# Nida — نداء
+# nidā<sup>sync</sup>
 
 **Islamitische gebedstijden, adhan en herinneringen voor Home Assistant.**
 

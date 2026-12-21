@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/joohann/Nida/main/custom_components/nida/brand/icon.png" width="120" alt="Nida icon">
+<img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: lima salat harian, dari Fajr hingga Isha, di lintasan matahari">
 
-# Nida — نداء
+# nidā<sup>sync</sup>
 
 **Waktu salat, adzan, dan pengingat Islami untuk Home Assistant.**
 

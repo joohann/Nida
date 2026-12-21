@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/joohann/Nida/main/custom_components/nida/brand/icon.png" width="120" alt="Nida icon">
+<img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: الصلوات الخمس من الفجر إلى العشاء على مسار الشمس">
 
-# Nida — نداء
+# nidā<sup>sync</sup>
 
 **مواقيت الصلاة والأذان والتذكيرات الإسلامية لـ Home Assistant.**
 
