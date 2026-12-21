@@ -2,8 +2,6 @@
 
 <img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: the five daily prayers, Fajr to Isha, on the sun's path">
 
-# nidā<sup>sync</sup>
-
 **Islamic prayer times, adhan and reminders for Home Assistant.**
 
 [![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://www.hacs.xyz/docs/marketplace/)
