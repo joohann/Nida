@@ -2,21 +2,30 @@
 
 Drives the Home Assistant Companion app's Live Activity (iOS 17.2+, HA Core
 2026.7+) and the equivalent Android live update, both triggered by sending a
-notify.mobile_app_* message with `live_update: true`. One shared tag means each
-prayer replaces the previous card instead of stacking.
+notify.mobile_app_* message with `live_update: true`. Every prayer has its own
+tag; the previous prayer's card is cleared before the next one starts, so cards
+never stack.
 
 Lifecycle per prayer: the card appears LEAD minutes before the adhan, counts
 down with the app's own chronometer (so we never push every second), switches
-colour for the last 10 minutes, reads "Now" at the adhan, and is cleared a few
-minutes later. A coarse interval refreshes the progress bar in between.
+bar colour for the last 10 minutes, turns gold and reads "Now" at the adhan, and
+is cleared a few minutes later. A coarse interval refreshes the progress bar in between.
 
 The card layout belongs to the Companion app; Nida only chooses the text, the
-colours, the icon and the timer. The title is fixed for the life of an
-activity (an update cannot change it), so it is the generic "Next prayer". While
-a chronometer runs the app shows the timer instead of the message, so the name
-and time of the prayer go in `critical_text`, the corner label.
+colours, the icon and the timer. The title is documented as fixed for the life
+of an activity, hence a tag per prayer: the title is the prayer's name. While a
+chronometer runs the lock screen shows the timer instead of the message, so the
+time of the prayer goes in `critical_text`, the corner label; the message is
+only seen in the expanded Dynamic Island and at the adhan itself.
 
 Changelog:
+  2.5.8 (2026-12-26): Colours and an icon per prayer, and a gold card at the
+                      adhan (LIVE_ACTIVITY_STYLES in const.py). The prayer's
+                      name is the title, its time the corner label. A tag per
+                      prayer. The progress bar drains again: it sent the
+                      remaining time together with direction "decreasing",
+                      which the iOS app inverts, so the bar filled up instead.
+                      No bar any more once the prayer time has started.
   2.5.7 (2026-11-27): slots use prayer_times.coordinator_datetimes(), so an
                       Isha after midnight gets its card on the coming night.
                       The progress bar refreshes every 15 minutes instead of
@@ -49,14 +58,11 @@ from .const import (
     DEFAULT_LIVE_ACTIVITY_MINUTES,
     DEFAULT_NOTIFY_LARGE_ICON_ENABLED,
     DOMAIN,
-    LIVE_ACTIVITY_DAY,
-    LIVE_ACTIVITY_DAY_PRAYERS,
-    LIVE_ACTIVITY_ICON_DAY,
-    LIVE_ACTIVITY_ICON_NIGHT,
     LIVE_ACTIVITY_LINGER_MINUTES,
-    LIVE_ACTIVITY_NIGHT,
     LIVE_ACTIVITY_REFRESH_MINUTES,
     LIVE_ACTIVITY_SOON_MINUTES,
+    LIVE_ACTIVITY_STYLE_NOW,
+    LIVE_ACTIVITY_STYLES,
     LIVE_ACTIVITY_TAG,
     MAX_LIVE_ACTIVITY_MINUTES,
     MIN_LIVE_ACTIVITY_MINUTES,
@@ -80,6 +86,11 @@ _LOGGER = logging.getLogger(__name__)
 # service would just get a plain notification.
 _MOBILE_APP_PREFIX = "notify.mobile_app_"
 _TEST_SECONDS = 90
+
+
+def _tag(prayer: str) -> str:
+    return f"{LIVE_ACTIVITY_TAG}_{prayer}"
+
 
 def _clamp_minutes(raw) -> int:
     try:
@@ -121,6 +132,10 @@ class NidaLiveActivity:
         # when no card is up. Survives a re-plan so an options change does
         # not resend an identical card.
         self._last_key: tuple | None = None
+        # Tag of the card on the phone, or None. After a restart it is unknown
+        # which card is still up; _async_show handles that on its first card.
+        self._last_tag: str | None = None
+        self._shown_before = False
         self._unsub_test = None
 
     @callback
@@ -199,7 +214,7 @@ class NidaLiveActivity:
         if self._unsub_test is not None:
             self._unsub_test()
         self._last_key = ("test", "test", 0)
-        await self._async_send(payload)
+        await self._async_show(prayer, payload)
         self._unsub_test = async_call_later(
             self.hass, _TEST_SECONDS, self._async_end_test
         )
@@ -207,11 +222,8 @@ class NidaLiveActivity:
 
     async def _async_end_test(self, _now) -> None:
         self._unsub_test = None
-        await self._async_send(
-            {"message": "clear_notification", "data": {"tag": LIVE_ACTIVITY_TAG}}
-        )
+        await self._async_clear_if_up()
         # Put back the real card if a window is open right now.
-        self._last_key = None
         await self._async_sync()
 
     # ── planning ─────────────────────────────────────────────────────
@@ -304,7 +316,7 @@ class NidaLiveActivity:
         texts = await async_get_texts(self.hass, self.entry)
         payload = self._build_payload(slot, phase, max(remaining, 0), silent, texts)
         self._last_key = key
-        await self._async_send(payload)
+        await self._async_show(slot.prayer, payload)
 
     def _build_payload(
         self,
@@ -315,49 +327,42 @@ class NidaLiveActivity:
         texts: NidaTexts,
     ) -> dict:
         # Nida's language (the panel's choice, else HA's), see texts.py.
-        name = texts.prayer(slot.prayer)
-        palette = LIVE_ACTIVITY_DAY if slot.prayer in LIVE_ACTIVITY_DAY_PRAYERS else LIVE_ACTIVITY_NIGHT
-        icon = (
-            LIVE_ACTIVITY_ICON_DAY
-            if slot.prayer in LIVE_ACTIVITY_DAY_PRAYERS
-            else LIVE_ACTIVITY_ICON_NIGHT
+        time = slot.target.strftime("%H:%M")
+        style = (
+            LIVE_ACTIVITY_STYLE_NOW
+            if phase == "now"
+            else LIVE_ACTIVITY_STYLES[slot.prayer]
         )
-
-        if phase == "now":
-            message = f"{name} · {texts.get('live_now')}"
-        else:
-            message = f"{name} · {slot.target.strftime('%H:%M')}"
-
         data: dict = {
-            "tag": LIVE_ACTIVITY_TAG,
+            "tag": _tag(slot.prayer),
             "live_update": True,
-            # The app shows the timer instead of `message` while a chronometer
-            # runs, so the time rides along with the name in the corner.
-            "critical_text": (
-                name if phase == "now" else f"{name} {slot.target.strftime('%H:%M')}"
-            ),
-            "notification_icon": icon,
-            "notification_icon_color": palette["notification_icon_color"],
-            "progress_bar_color": (
-                palette["progress_bar_color_soon"]
-                if phase == "soon"
-                else palette["progress_bar_color"]
-            ),
-            "background_color": palette["background_color"],
-            "text_color": palette["text_color"],
+            "notification_icon": style["icon"],
+            "notification_icon_color": style["notification_icon_color"],
+            "background_color": style["background_color"],
+            "text_color": style["text_color"],
             "url": "/nida",
         }
         if phase == "now":
-            data["progress"] = 0
-            data["progress_max"] = max(int((slot.target - slot.start).total_seconds()), 1)
+            message = texts.get("live_time_to_pray")
+            data["critical_text"] = texts.get("live_now")
         else:
+            message = texts.get("live_starts_at", time=time)
             data.update(
                 {
+                    # The lock screen shows the timer instead of `message`
+                    # while a chronometer runs, so the time is in the corner.
+                    "critical_text": time,
                     "chronometer": True,
                     "when": int(slot.target.timestamp()),
+                    # The remaining time, so the bar drains by itself. No
+                    # progress_bar_direction: "decreasing" would invert it.
                     "progress": int(remaining),
                     "progress_max": max(int((slot.target - slot.start).total_seconds()), 1),
-                    "progress_bar_direction": "decreasing",
+                    "progress_bar_color": (
+                        style["progress_bar_color_soon"]
+                        if phase == "soon"
+                        else style["progress_bar_color"]
+                    ),
                 }
             )
         # Android only (iOS ignores them): the accent colour, and the same
@@ -365,7 +370,7 @@ class NidaLiveActivity:
         # update is labelled and styled as Nida's rather than plain Home
         # Assistant. The grouping keys are fixed values; see
         # _apply_notify_branding in scheduler.py for the reasoning.
-        data["color"] = palette["notification_icon_color"]
+        data["color"] = style["notification_icon_color"]
         data["group"] = NOTIFY_GROUP
         data["channel"] = NOTIFY_CHANNEL
         if bool(
@@ -379,15 +384,35 @@ class NidaLiveActivity:
             )
         if silent:
             data["silent"] = True
-        return {"title": texts.get("live_next"), "message": message, "data": data}
+        return {"title": texts.prayer(slot.prayer), "message": message, "data": data}
+
+    async def _async_show(self, prayer: str, payload: dict) -> None:
+        """Send a card, after taking down the card of another prayer."""
+        tag = _tag(prayer)
+        if not self._shown_before:
+            # First card since Home Assistant started: the previous prayer's
+            # card, or one from before 2.5.8, can still be on the phone.
+            self._shown_before = True
+            previous = PRAYERS[PRAYERS.index(prayer) - 1]
+            stale = [_tag(previous), LIVE_ACTIVITY_TAG]
+        elif self._last_tag is not None and self._last_tag != tag:
+            stale = [self._last_tag]
+        else:
+            stale = []
+        self._last_tag = tag
+        for old in stale:
+            await self._async_clear(old)
+        await self._async_send(payload)
+
+    async def _async_clear(self, tag: str) -> None:
+        await self._async_send({"message": "clear_notification", "data": {"tag": tag}})
 
     async def _async_clear_if_up(self) -> None:
-        if self._last_key is None:
-            return
         self._last_key = None
-        await self._async_send(
-            {"message": "clear_notification", "data": {"tag": LIVE_ACTIVITY_TAG}}
-        )
+        if self._last_tag is None:
+            return
+        tag, self._last_tag = self._last_tag, None
+        await self._async_clear(tag)
 
     async def _async_send(self, payload: dict) -> None:
         for target in self._targets():

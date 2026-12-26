@@ -25,6 +25,7 @@
  *   catalog wiring is built.
  *
  * Changelog:
+ *   2.5.8  (2026-12-26): Version bump only.
  *   2.5.7  (2026-11-27): The delegated change handler on the shadow root is a
  *                        named method that disconnectedCallback removes again;
  *                        the anonymous one stacked up on every re-attach, so a
@@ -6440,7 +6441,7 @@ const NIDA_ISSUES_URL = "https://github.com/joohann/Nida/issues";
 // Used in the footer and tagged onto backup exports (so a future restore
 // can tell how old a backup file is). Bump this alongside manifest.json
 // at release time — see the "Versiebump" changelog task.
-const NIDA_PANEL_VERSION = "2.5.7";
+const NIDA_PANEL_VERSION = "2.5.8";
 
 // 2.2.0 — watercolor mosque brand icon (from Johann's approved ornament
 // sheet), shown in the header tile in ALL themes. WebP with alpha,
