@@ -4,6 +4,17 @@ All notable changes to Nida are documented here. The `version` in
 `custom_components/nida/manifest.json` is the source of truth for the current
 release; newest entry on top.
 
+## 2.5.8 — 2026-12-26
+
+- **A Live Activity per prayer.** Every prayer has its own colours and icon on
+  the lock screen: blue at dawn for Fajr, light for Dhuhr, amber for Asr,
+  aubergine for Maghrib and night blue for Isha. The card shows the prayer's
+  name, with its time in the corner. When the prayer time starts, the card
+  turns gold and says so, in all ten languages.
+- **The progress bar runs the right way.** On iPhone it filled up while the
+  time ran out. It now drains towards the prayer, and disappears once the
+  prayer time has started.
+
 ## 2.5.7 — 2026-11-27
 
 - **Isha after midnight.** In the Dutch summer, and anywhere far enough north,

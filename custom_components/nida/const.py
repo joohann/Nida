@@ -1,6 +1,9 @@
 """Nida constants: domain, sound categories, prayer names, sensor entity_ids.
 
 Changelog:
+  2.5.8 (2026-12-26): LIVE_ACTIVITY_STYLES (colours and icon per prayer) and
+                       LIVE_ACTIVITY_STYLE_NOW replace the day/night palettes
+                       and icons. LIVE_ACTIVITY_TAG is now a prefix.
   2.5.7 (2026-11-27): PRODUCT_NAME and PANEL_TITLE (moved here from
                        panel.py) are the one place for the product's names;
                        translations use {name} and {panel} instead.
@@ -628,28 +631,56 @@ DEFAULT_LIVE_ACTIVITY_MINUTES = 120
 MIN_LIVE_ACTIVITY_MINUTES = 15
 # iOS ends any Live Activity after 8 hours, so the lead time is capped well under that.
 MAX_LIVE_ACTIVITY_MINUTES = 360
-# One shared tag: each prayer replaces the previous activity instead of stacking.
+# Prefix: every prayer has its own tag (nida_next_prayer_fajr, ...), because an
+# update may not change an activity's title. The bare tag is the one used
+# before 2.5.8.
 LIVE_ACTIVITY_TAG = "nida_next_prayer"
 LIVE_ACTIVITY_SOON_MINUTES = 10      # "last stretch" colour switch + silent update
 LIVE_ACTIVITY_LINGER_MINUTES = 5     # how long "Now" stays up after the adhan
 # Progress-bar refresh while a card is up. The countdown itself runs on the
 # phone; phase changes (start, last 10 minutes, adhan, end) push on their own.
 LIVE_ACTIVITY_REFRESH_MINUTES = 15
-# Night card (Fajr, Maghrib, Isha) and day card (Dhuhr, Asr); same emerald/gold
-# tokens as the panel.
-LIVE_ACTIVITY_NIGHT = {
-    "background_color": "#0d1f1a", "text_color": "#f0ead6",
-    "notification_icon_color": "#e0bc4a", "progress_bar_color": "#c9a227",
-    "progress_bar_color_soon": "#e0bc4a",
+# 2.5.8: one style per prayer, plus one for the moment the prayer time starts.
+# The Companion app uses notification_icon_color both on this background and on
+# the black Dynamic Island, so an icon colour must be readable on both.
+# progress_bar_color_soon is the bar in the last LIVE_ACTIVITY_SOON_MINUTES.
+LIVE_ACTIVITY_STYLES = {
+    "fajr": {
+        "icon": "mdi:weather-sunset-up",
+        "background_color": "#16284F", "text_color": "#EAF0FF",
+        "notification_icon_color": "#9DB8F2", "progress_bar_color": "#9DB8F2",
+        "progress_bar_color_soon": "#EAF0FF",
+    },
+    "dhuhr": {
+        "icon": "mdi:weather-sunny",
+        "background_color": "#F6E7B4", "text_color": "#2E2408",
+        "notification_icon_color": "#8F5E00", "progress_bar_color": "#8F5E00",
+        "progress_bar_color_soon": "#2E2408",
+    },
+    "asr": {
+        "icon": "mdi:weather-partly-cloudy",
+        "background_color": "#5A3508", "text_color": "#FFEFD9",
+        "notification_icon_color": "#F5B45C", "progress_bar_color": "#F5B45C",
+        "progress_bar_color_soon": "#FFEFD9",
+    },
+    "maghrib": {
+        "icon": "mdi:weather-sunset-down",
+        "background_color": "#4A1635", "text_color": "#FFE9E2",
+        "notification_icon_color": "#FF9A76", "progress_bar_color": "#FF9A76",
+        "progress_bar_color_soon": "#FFE9E2",
+    },
+    "isha": {
+        "icon": "mdi:weather-night",
+        "background_color": "#0C0E20", "text_color": "#E8E6FA",
+        "notification_icon_color": "#B9A8FF", "progress_bar_color": "#B9A8FF",
+        "progress_bar_color_soon": "#E8E6FA",
+    },
 }
-LIVE_ACTIVITY_DAY = {
-    "background_color": "#f0ead6", "text_color": "#0d1f1a",
-    "notification_icon_color": "#8a6d10", "progress_bar_color": "#b08d1a",
-    "progress_bar_color_soon": "#8a6d10",
+LIVE_ACTIVITY_STYLE_NOW = {
+    "icon": "mdi:mosque",
+    "background_color": "#6B4C0A", "text_color": "#FFF6DC",
+    "notification_icon_color": "#F7DC8A",
 }
-LIVE_ACTIVITY_DAY_PRAYERS = ("dhuhr", "asr")
-LIVE_ACTIVITY_ICON_DAY = "mdi:mosque"
-LIVE_ACTIVITY_ICON_NIGHT = "mdi:star-crescent"
 DEFAULT_NOTIFY_LARGE_ICON_ENABLED = True
 
 OPT_SONOS_ANNOUNCE_ENABLED = "sonos_announce_enabled"

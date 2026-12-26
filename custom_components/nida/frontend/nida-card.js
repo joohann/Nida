@@ -30,6 +30,7 @@
  * card should look at home next to the rest of the user's dashboard.
  *
  * Changelog:
+ *   2.5.8  (2026-12-26): Version bump only.
  *   2.5.7  (2026-11-27): Visitors mode comes from select.nida_visitors_mode
  *                        instead of a copy of the settings loaded once, and
  *                        the menu sets it with select.select_option. The card
@@ -265,7 +266,7 @@
  *                        the dashboard UI, not just YAML.
  */
 
-const NIDA_CARD_VERSION = "2.5.7";
+const NIDA_CARD_VERSION = "2.5.8";
 
 const PRAYERS = ["fajr", "dhuhr", "asr", "maghrib", "isha"];
 
