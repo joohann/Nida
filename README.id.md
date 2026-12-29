@@ -2,8 +2,6 @@
 
 <img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: lima salat harian, dari Fajr hingga Isha, di lintasan matahari">
 
-# nidā<sup>sync</sup>
-
 **Waktu salat, adzan, dan pengingat Islami untuk Home Assistant.**
 
 [![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://www.hacs.xyz/docs/marketplace/)
@@ -25,13 +23,13 @@ dan menyediakan panel pengaturan serta kartu dasbor yang sesuai dengan tema Anda
 
 | | |
 |---|---|
-| **Waktu salat** | Imsak, Subuh, Terbit, Zuhur, Asar, Terbenam, Magrib, Isya, dan Tengah malam, dengan 15+ metode perhitungan |
+| **Waktu salat** | Imsak, Subuh, Zuhur, Asar, Magrib, dan Isya, dengan 15+ metode perhitungan |
 | **Adzan** | Aktif/nonaktif per salat, suara dan volume sendiri, di satu atau lebih media player |
 | **Pra-adzan** | Jingle dan pengumuman lisan (TTS) sebelum salat, dengan volume sendiri untuk Subuh |
 | **Mode malam** | Menurunkan volume adzan, jingle, dan pengumuman pada jam yang ditentukan |
 | **Volume saat kontak terbuka** | Volume lebih rendah saat sensor jendela atau pintu terbuka |
 | **Ramah musik** | Mengecilkan atau menjeda musik Anda, memunculkannya kembali perlahan, dan memulihkan pemutaran setelahnya; pengumuman Sonos didukung |
-| **Ramadan** | Pengingat sahur dan berbuka, doa berbuka, Tarhim, alarm bangun Subuh dengan scene |
+| **Ramadan** | Pengingat sahur dan berbuka, doa berbuka, alarm bangun Subuh dengan scene |
 | **Notifikasi** | Push per salat, pengingat Jumat, acara kalender Hijriah, hitung mundur iOS Live Activity |
 | **Doa** | Putar doa dengan pemicu Anda sendiri, atau dari entitas tombol |
 | **Pustaka suara** | Beberapa suara disertakan dalam Nida, sisanya diunduh sesuai kebutuhan dari katalog |
@@ -71,12 +69,12 @@ YAML tidak diperlukan. Pengaturan disimpan di opsi integrasi.
 
 | Entitas | Deskripsi |
 |---|---|
-| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha`, `…_sunrise`, … | Waktu setiap salat (timestamp) |
+| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha` | Waktu setiap salat (timestamp) |
 | `sensor.nida_imsak` | Imsak |
 | `sensor.nida_next_prayer` | Salat berikutnya dan waktunya |
 | `sensor.nida_hijri_*` | Tanggal, hari, bulan, dan tahun Hijriah |
 | `binary_sensor.nida_<prayer>_active` | Aktif selama Anda berada dalam rentang waktu salat tersebut |
-| `switch.nida_<prayer>_adhan` | Mengaktifkan atau menonaktifkan adzan untuk satu salat |
+| `switch.nida_<prayer>_enabled` | Mengaktifkan atau menonaktifkan adzan untuk satu salat |
 | `button.nida_dua_*` | Memutar doa |
 
 ID entitas persisnya bergantung pada nama perangkat Anda; lihat **Pengaturan → Perangkat & layanan → Nida**.

@@ -23,13 +23,13 @@ and gives you a settings panel and dashboard cards that match your theme.
 
 | | |
 |---|---|
-| **Prayer times** | Imsak, Fajr, Sunrise, Dhuhr, Asr, Sunset, Maghrib, Isha and Midnight, with 15+ calculation methods |
+| **Prayer times** | Imsak, Fajr, Dhuhr, Asr, Maghrib and Isha, with 15+ calculation methods |
 | **Adhan** | Per prayer on/off, own sound and volume, on one or more media players |
 | **Pre-adhan** | Jingle and a spoken (TTS) announcement before the prayer, with its own volume for Fajr |
 | **Night mode** | Lowers the volume of the adhan, jingle and announcement between set hours |
 | **Open-contact volume** | Lower volume when a window or door sensor is open |
 | **Music friendly** | Dips or pauses your music, fades it back in and restores playback afterwards; Sonos announcements supported |
-| **Ramadan** | Suhoor and iftar reminders, iftar dua, Tarhim, Fajr wake-up alarm with a scene |
+| **Ramadan** | Suhoor and iftar reminders, iftar dua, Fajr wake-up alarm with a scene |
 | **Notifications** | Push per prayer, Jumu'ah reminder, Hijri calendar events, iOS Live Activity countdown |
 | **Duas** | Play a dua on a trigger of your own, or from a button entity |
 | **Sound library** | A few sounds ship with Nida, the rest is downloaded on demand from a catalog |
@@ -69,12 +69,12 @@ No YAML is needed. Settings are stored in the integration's options.
 
 | Entity | Description |
 |---|---|
-| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha`, `…_sunrise`, … | Time of each prayer (timestamp) |
+| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha` | Time of each prayer (timestamp) |
 | `sensor.nida_imsak` | Imsak |
 | `sensor.nida_next_prayer` | The next prayer and its time |
 | `sensor.nida_hijri_*` | Hijri date, day, month and year |
 | `binary_sensor.nida_<prayer>_active` | On while you are inside that prayer's window |
-| `switch.nida_<prayer>_adhan` | Turn the adhan for one prayer on or off |
+| `switch.nida_<prayer>_enabled` | Turn the adhan for one prayer on or off |
 | `button.nida_dua_*` | Play a dua |
 
 Exact entity IDs depend on your device name; check **Settings → Devices & services → Nida**.

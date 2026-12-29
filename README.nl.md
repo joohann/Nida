@@ -2,8 +2,6 @@
 
 <img src="https://raw.githubusercontent.com/joohann/Nida/main/.github/assets/banner.png" width="100%" alt="nidāsync: de vijf dagelijkse gebeden, van Fajr tot Isha, op de baan van de zon">
 
-# nidā<sup>sync</sup>
-
 **Islamitische gebedstijden, adhan en herinneringen voor Home Assistant.**
 
 [![Marketplace](https://img.shields.io/badge/Home%20Assistant-Marketplace-41BDF5.svg)](https://www.hacs.xyz/docs/marketplace/)
@@ -25,13 +23,13 @@ tevoren en geeft je een instellingenpaneel en dashboardkaarten die bij je thema 
 
 | | |
 |---|---|
-| **Gebedstijden** | Imsak, Fajr, zonsopkomst, Dhuhr, Asr, zonsondergang, Maghrib, Isha en middernacht, met 15+ berekeningsmethodes |
+| **Gebedstijden** | Imsak, Fajr, Dhuhr, Asr, Maghrib en Isha, met 15+ berekeningsmethodes |
 | **Adhan** | Per gebed aan/uit, eigen geluid en volume, op één of meer mediaspelers |
 | **Pre-adhan** | Jingle en een gesproken (TTS) aankondiging vóór het gebed, met een eigen volume voor Fajr |
 | **Nachtmodus** | Verlaagt het volume van adhan, jingle en aankondiging tussen ingestelde uren |
 | **Volume bij open contact** | Lager volume als een raam- of deursensor open staat |
 | **Muziekvriendelijk** | Dempt of pauzeert je muziek, laat hem weer inlopen en herstelt het afspelen daarna; Sonos-aankondigingen worden ondersteund |
-| **Ramadan** | Suhoor- en iftarherinneringen, iftar-dua, Tarhim, Fajr-wekker met een scène |
+| **Ramadan** | Suhoor- en iftarherinneringen, iftar-dua, Fajr-wekker met een scène |
 | **Meldingen** | Push per gebed, Jumu'ah-herinnering, Hijri-agenda-items, iOS Live Activity met aftelling |
 | **Dua's** | Speel een dua af op een eigen trigger, of via een knop-entiteit |
 | **Geluidsbibliotheek** | Een paar geluiden zitten in Nida, de rest wordt op aanvraag uit een catalogus gedownload |
@@ -71,12 +69,12 @@ YAML is niet nodig. Instellingen worden bewaard in de opties van de integratie.
 
 | Entiteit | Beschrijving |
 |---|---|
-| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha`, `…_sunrise`, … | Tijd van elk gebed (timestamp) |
+| `sensor.nida_fajr`, `…_dhuhr`, `…_asr`, `…_maghrib`, `…_isha` | Tijd van elk gebed (timestamp) |
 | `sensor.nida_imsak` | Imsak |
 | `sensor.nida_next_prayer` | Het volgende gebed en de tijd ervan |
 | `sensor.nida_hijri_*` | Hijri-datum, dag, maand en jaar |
 | `binary_sensor.nida_<prayer>_active` | Aan zolang je binnen het tijdvak van dat gebed zit |
-| `switch.nida_<prayer>_adhan` | Zet de adhan voor één gebed aan of uit |
+| `switch.nida_<prayer>_enabled` | Zet de adhan voor één gebed aan of uit |
 | `button.nida_dua_*` | Speel een dua af |
 
 De exacte entiteit-ID's hangen af van de naam van je apparaat; kijk bij **Instellingen → Apparaten & diensten → Nida**.

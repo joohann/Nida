@@ -4,6 +4,17 @@ All notable changes to Nida are documented here. The `version` in
 `custom_components/nida/manifest.json` is the source of truth for the current
 release; newest entry on top.
 
+## 2.5.8 — 2026-12-29
+
+- **README matches the release.** Sunrise, Sunset, Midnight and Tarhim are gone
+  from the feature list, because Nida has no entities or sounds for them. The
+  adhan switches are listed under their real name,
+  `switch.nida_<prayer>_enabled`. The Dutch, Arabic and Indonesian READMEs have
+  the same corrections.
+- **Welcome screen.** It no longer promises Tarhim, and names the Ramadan
+  features that are there: the suhoor and iftar reminders and the Fajr wake-up
+  alarm. The honorific after "Allah" is corrected to ﷻ.
+
 ## 2.5.7 — 2026-11-27
 
 - **Isha after midnight.** In the Dutch summer, and anywhere far enough north,

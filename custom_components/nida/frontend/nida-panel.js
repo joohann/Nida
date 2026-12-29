@@ -25,6 +25,9 @@
  *   catalog wiring is built.
  *
  * Changelog:
+ *   2.5.8  (2026-12-29): Welcome screen: Tarhim removed (Nida does not play it);
+ *                        the Ramadan line names what is there. The
+ *                        honorific after "Allah" is the right one (U+FDFB).
  *   2.5.7  (2026-11-27): The delegated change handler on the shadow root is a
  *                        named method that disconnectedCallback removes again;
  *                        the anonymous one stacked up on every re-attach, so a
@@ -7609,14 +7612,14 @@ const WELCOME_CONTENT = {
   bismillah: "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",
   salam: "Assalamu Alaikum wa Rahmatullahi wa Barakatuh 🌙",
   intro: "Welcome to <strong>Nida</strong> for Home Assistant — a complete and customizable Islamic prayer companion for your smart home.",
-  blessing: "May Allah ﷺ accept your prayers and make this integration a means of khayr (goodness) in your household.",
+  blessing: "May Allah ﷻ accept your prayers and make this integration a means of khayr (goodness) in your household.",
   features: [
     "🕌 Location-based prayer times via the AlAdhan API",
     "🔔 Pre-adhan reminders with sound and spoken message",
     "🌅 Dedicated Fajr adhan",
     "📢 Adhan for all prayers with day and night volume",
     "📱 Device notifications to mobile and speakers",
-    "🌙 Ramadan features — Suhoor alarm and Tarhim",
+    "🌙 Ramadan features — Suhoor and iftar reminders, Fajr wake-up alarm",
     "📅 Hijri calendar with Islamic holidays",
   ],
   thanks: "May Allah reward the team at aladhan.com abundantly. Ameen. 🤲",
